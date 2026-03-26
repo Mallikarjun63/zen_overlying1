@@ -24,6 +24,11 @@ class SpeechService:
         self.model_size = model_size
         self.hf_token = hf_token
 
+        # Fix 429 Too Many Requests on Replit/shared hosts
+        # Set the token in the environment so huggingface_hub uses it for model downloads
+        if self.hf_token:
+            os.environ["HF_TOKEN"] = self.hf_token
+
         print(f"[SpeechService] Loading Faster-Whisper '{model_size}' model...")
         self.whisper_model = WhisperModel(model_size, device="cpu", compute_type="int8")
 

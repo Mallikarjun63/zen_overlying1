@@ -23,8 +23,9 @@ WORKDIR /app
 COPY requirements.txt .
 # Try to install everything, but we may need an updated torch version if needed.
 # Since PyTorch and TTS take a while and can be large, we install requirements.
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --upgrade pip uv && \
+    uv pip install --system --no-cache torch torchaudio --index-url https://download.pytorch.org/whl/cpu && \
+    uv pip install --system --no-cache -r requirements.txt
 
 # Copy project files
 COPY . .

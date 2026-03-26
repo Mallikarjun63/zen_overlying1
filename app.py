@@ -4,6 +4,9 @@ import streamlit as st
 import streamlit.components.v1 as components
 import os
 import time
+
+# Bypass Coqui TTS interactive TOS prompt
+os.environ["COQUI_TOS_AGREED"] = "1"
 from pipeline import TranslationPipeline
 from services.player_service import get_netflix_player_html
 

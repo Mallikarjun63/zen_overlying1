@@ -11,6 +11,7 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - NUMBA_CACHE_DIR=/tmp
+      - COQUI_TOS_AGREED=1
     # Uncomment to enable GPU support if applicable:
     # deploy:
     #   resources:
